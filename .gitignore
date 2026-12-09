@@ -12,3 +12,10 @@ _verify.log
 _ko_strings.txt
 *.pyc
 _t/
+_t.mjs
+_shot*.py
+_el*.py
+_shot*.png
+_el*.png
+_ko_strings.txt
+*.log
