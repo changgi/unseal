@@ -833,3 +833,8 @@ body {
 .vdist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .vdist span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--rule-2); border-radius: 999px; font-size: 12.5px; color: var(--muted); background: #fffef9; }
 .vdist b { font-family: var(--mono); font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 표본 카드의 여덟 신호 — 색을 낮춰 표를 가리지 않게. */
+.specimen .axis-mini { font-size: 11.5px; gap: 4px 10px; }
+.specimen .axis-mini li, .specimen .axis-mini li[data-on="0"] { color: var(--muted); }
+.specimen .axis-mini i, .specimen .axis-mini li[data-on="0"] i { background: var(--rule); opacity: 1; }
