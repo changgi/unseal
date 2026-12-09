@@ -369,8 +369,9 @@ function renderYears(r) {
   const padB = 28;
   const padT = 12;
   const n = bands.length;
-  const gap = 10;
-  const bw = (W - padL * 2 - gap * (n - 1)) / n;
+  const slot = (W - padL * 2) / n;
+  const bw = Math.min(84, slot - 14);
+  const barX = (i) => padL + i * slot + (slot - bw) / 2;
   const max = Math.max(1, ...bands.map((b) => b.total));
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
@@ -380,7 +381,7 @@ function renderYears(r) {
   const plotH = H - padB - padT;
   const y0 = H - padB;
   bands.forEach((b, i) => {
-    const x = padL + i * (bw + gap);
+    const x = barX(i);
     const totalH = (plotH * b.total) / max;
     const closedH = b.total ? (totalH * b.closed) / b.total : 0;
     if (b.total) {
