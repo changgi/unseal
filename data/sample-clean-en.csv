@@ -1,0 +1,11 @@
+id,title,agency,year,status,reason,basis,last_review,sensitive
+R-2019-001,Office management rules,Hanbit City General Affairs,2019,Closed,Exception 5,Information Disclosure Act art. 9(1)(5),2024,
+R-2020-014,Service contract review,Hanbit City Contracts Division,2020,Closed,Exception 5,Information Disclosure Act art. 9(1)(5),2025,
+R-2021-022,Personnel records,Hanbit City HR Division,2021,Closed,Exception 6,Information Disclosure Act art. 9(1)(6),2024,personal
+R-2018-040,Audit results,Hanbit City Audit Office,2018,Open,,,2023,
+R-2022-003,Programme plan,Hanbit City Culture Division,2022,Open,,,,
+R-2017-215,Investigation assistance,Hanbit City Legal Division,2017,Closed,Exception 4,Information Disclosure Act art. 9(1)(4),2022,investigation
+R-2023-009,Suspected real-estate deals,Hanbit City Urban Division,2023,Closed,Exception 8,Information Disclosure Act art. 9(1)(8),2025,real estate
+R-2016-118,Trade secret review,Hanbit City Industry Division,2016,Closed,Exception 7,Information Disclosure Act art. 9(1)(7),2023,corporate
+R-2015-902,Policy research,Hanbit City Policy Office,2015,Partial,Exception 5,Information Disclosure Act art. 9(1)(5),2023,
+R-2024-101,Complaint handling,Hanbit City Civil Service,2024,Open,,,,

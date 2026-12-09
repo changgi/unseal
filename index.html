@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unseal — 30년 지난 비공개 기록물, 열 준비가 되었나</title>
+<meta name="description" content="기록물 대장을 붙여넣으면 생산연도 30년 경과, 5년 주기 재분류 도래, 비공개 사유·근거 누락, 개인정보 예외, 생산기관 의견청취 대상을 찾아 기록별 공개 판정과 심사 조서를 만듭니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/unseal/">
+<meta name="theme-color" content="#f3f1ea">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unseal">
+<meta property="og:title" content="30년이 지난 비공개 기록물, 열 준비가 되었나">
+<meta property="og:description" content="30년 경과·5년 주기 도래·사유 누락·의견청취 대상을 행 번호와 함께 찾아 공개 판정과 심사 조서를 만듭니다. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/unseal/">
+<meta property="og:image" content="https://changgi.github.io/unseal/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unseal 화면 — 생산연도 분포와 30년 경계, 기록별 공개 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unseal — 30년이 지난 비공개 기록물, 열 준비가 되었나">
+<meta name="twitter:description" content="비공개 기록물 대장에서 공개로 돌릴 때가 된 기록을 행 번호와 함께 찾습니다. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/unseal/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8d2f23; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Unseal 홈">
+      <span class="brand__mark" aria-hidden="true">UN</span>
+      <span class="brand__name"><b>Unseal</b><span>공개 재분류 심사</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">점수</a>
+      <a href="#years">연도</a>
+      <a href="#verdicts">판정</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">조서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Disclosure review, 30 years</p>
+      <h1 id="hero-title">30년이 지난 비공개 기록물,<br>열 준비가 되었나</h1>
+      <p class="lede">기록물 대장을 그대로 넣으면 생산연도 종료 후 30년이 지난 기록, 5년 주기 재분류가 도래한 기록, 비공개 사유나 근거가 비어 있는 기록, 개인정보라서 재분류를 미뤄 둔 기록, 공개 전에 생산기관 의견을 들어야 하는 기록을 행 번호와 함께 찾습니다. 점수보다 먼저, 심의회에 올릴 기록과 근거를 남깁니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-busy" type="button">바로 심사하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>신호</span></li>
+        <li><b>30년</b><span>공개 원칙</span></li>
+        <li><b>5년</b><span>재분류 주기</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 대장 심사 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛시 기록원 2026</b>
+        <span>23건 · 발견 12</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">F</span>
+          <span class="specimen__num">43.5</span>
+          <span class="specimen__unit">/ 100<br>확인할 자리 12곳</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호">
+          <li data-on="0"><i></i>30년</li>
+          <li data-on="0"><i></i>5년</li>
+          <li data-on="0"><i></i>사유</li>
+          <li data-on="0"><i></i>근거</li>
+          <li data-on="0"><i></i>태그</li>
+          <li data-on="0"><i></i>개인</li>
+          <li data-on="0"><i></i>정합</li>
+          <li data-on="0"><i></i>대장</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>확인할 자리</th><th>값</th></tr></thead>
+          <tbody>
+            <tr><td>30년 지난 비공개</td><td>7건</td></tr>
+            <tr><td>5년 주기 도래</td><td>5건</td></tr>
+            <tr><td>사유·근거 없음</td><td>1건</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>공개 <b>2</b></span><span>비공개 <b>19</b></span><span>부분공개 <b>2</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">기록물 대장을 그대로 넣으세요</h2>
+      <p class="sec__lede">관리번호·생산연도·공개여부 세 열이면 시작합니다. 비공개 사유·근거·최근 재분류 연도·민감정보 태그가 있으면 함께 읽습니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 그대로 붙여넣어도 됩니다. 대장은 저장되지도 전송되지도 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>기록물 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-busy-2" type="button">표본 — 손볼 곳이 많은 대장</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 정리된 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">심사하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">기록물 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <div class="toolbar toolbar--after">
+        <label class="field" for="year-input"><span>심사 기준연도</span></label>
+        <input class="text-input" id="year-input" type="number" inputmode="numeric" min="1900" max="2100" step="1" value="2026" autocomplete="off">
+      </div>
+      <p class="hint" id="input-hint">머리글 <code>관리번호,제목,생산기관,생산연도,공개여부,비공개사유,근거,최근재분류,민감정보</code></p>
+      <p class="hint">붙여넣은 대장은 보내지 않고 이 화면에서만 셉니다. 비공개 사유는 호수로 적거나 이름으로 적어도 읽습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 점수</p>
+      <h2 id="score-title">무엇을 먼저 열어 볼까</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 도구가 판단하지 못한 것(기록물의 실제 내용, 기관의 비공개 상한기간, 연장 심의 결과)을 항상 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>심사 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+        <div class="vdist" id="vdist" aria-label="판정 분포"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="signals-note">—</span></div>
+        <div class="axes" id="signal-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="years" class="sec" aria-labelledby="years-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 연도</p>
+      <h2 id="years-title">어느 시대의 기록이 아직 닫혀 있나</h2>
+      <p class="sec__lede">가로축은 생산연도 10년 단위입니다. 진한 부분이 비공개·부분공개, 옅은 부분이 공개입니다. 세로 경계선은 이번 심사 기준연도에서 30년을 뺀 해 — 이 선보다 왼쪽의 비공개 기록은 공개가 원칙입니다.</p>
+    </div>
+    <div class="panel">
+      <div class="panel__head"><h3>생산연도 분포</h3><span class="panel__note" id="years-note">—</span></div>
+      <div class="vs-chart" id="chart-body" aria-live="polite"></div>
+      <ul class="vs-legend">
+        <li data-k="closed"><i></i>비공개·부분공개</li>
+        <li data-k="open"><i></i>공개</li>
+        <li data-k="line"><i></i>30년 경계</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>기록</span></li>
+        <li><b id="k-closed">0</b><span>비공개·부분</span></li>
+        <li><b id="k-over30">0</b><span>30년 경과</span></li>
+        <li><b id="k-due5">0</b><span>5년 도래</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="verdicts" class="sec sec--alt" aria-labelledby="verdicts-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 판정</p>
+      <h2 id="verdicts-title">기록마다 열까, 더 둘까</h2>
+      <p class="sec__lede">판정은 제안입니다. 사유 코드는 정보공개법 제9조제1항 각 호를 따랐고, 30년·5년은 공공기록물법 제35조가 정한 값입니다. 내용을 읽지 않고 대장의 표시만으로 내린 판정이므로, 심의회 상정 전에 원문을 확인하세요.</p>
+    </div>
+    <div class="vsum" id="vsum" role="group" aria-label="판정 필터"></div>
+    <div class="table-scroll">
+      <table class="grid" id="record-table">
+        <thead><tr><th>관리번호</th><th>제목</th><th>생산연도</th><th>공개여부</th><th>비공개 사유</th><th>판정</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 할 일</p>
+      <h2 id="fixes-title">이번 심의회에 올릴 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 확인이 끝나면 그 자리에 무엇을 적을지 함께 남깁니다.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>남은 확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec sec--alt" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 조서</p>
+      <h2 id="report-title">숫자에 근거를 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(기준연도·기록 수·법령 조항)을 함께 적습니다. 이 조서는 공개 여부를 확정하지 않고, 심의회에 올릴 자리와 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>법이 정한 두 개의 시계</h3>
+        <p>비공개 기록물은 생산연도 종료 후 30년이 지나면 공개가 원칙이고(공공기록물법 제35조③), 비공개로 재분류한 기록은 그 다음 연도부터 5년마다 다시 분류합니다(같은 조 ②). 개인정보(정보공개법 제9조제1항제6호) 사유만은 30년까지 재분류를 생략할 수 있습니다(같은 조 ② 단서). 통일·외교·안보·수사·정보 분야를 공개할 때는 생산기관의 의견을 먼저 듣습니다(같은 조 ⑤).</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>대장의 표시만 읽는다</h3>
+        <p>기록물의 내용, 실제 개인정보 포함 여부, 기관이 정한 비공개 상한기간(제36조), 연장 심의 결과는 읽지 않습니다. 그래서 이 도구의 판정은 공개·부분공개·비공개를 확정하지 않습니다. 심의회에 올릴 기록과 확인할 근거만 고릅니다. 점수는 법령 위반의 판정이 아닙니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>대장은 남지 않는다</h3>
+        <p>대장은 브라우저 안에서만 읽고, 심사가 끝나면 아무것도 저장하지 않습니다. 내려받는 조서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관(한빛시)의 가상 기록물입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23403a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>기록이 5건보다 적으면 점수를 40 이하로 제한합니다. 생산연도를 읽지 못한 기록은 판단을 보류하고 목록에 남깁니다. 사유 코드를 읽지 못하면 제9조제1항제6호처럼 호수로 적어 주세요. 이 도구는 2026-12-09의 법령 원문을 기준으로 하며, 개정이 있으면 조항이 달라질 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Unseal</strong>
+        <p>비공개 기록물 대장에서 공개로 돌릴 때가 된 기록을 찾아 행 번호와 근거를 붙이고, 심의회에 올릴 조서를 만드는 정적 페이지입니다. 대장을 고치거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/unseal">GitHub 저장소</a>
+        <a href="https://github.com/changgi/unseal/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/unseal/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 v1.0.0 · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f6e3dc;color:#6f2b1c">이 도구는 브라우저에서 대장을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>

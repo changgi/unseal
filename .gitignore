@@ -1,0 +1,14 @@
+node_modules/
+reports/
+snapshots/
+__pycache__/
+_engine_probe.mjs
+_shot*.py
+_el.py
+_shot*.png
+_el_*.png
+_vitest.log
+_verify.log
+_ko_strings.txt
+*.pyc
+_t/
