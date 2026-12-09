@@ -19,3 +19,4 @@ _shot*.png
 _el*.png
 _ko_strings.txt
 *.log
+node_modules
